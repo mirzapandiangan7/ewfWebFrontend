@@ -1,14 +1,20 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { ApiError } from "@/lib/api";
 import { landingFor, resendOtp, verifyEmail } from "../api";
 
+const VERIFY_EMAIL_KEY = "ewf_verify_email";
+
+// sessionStorage tidak berubah selama halaman ini terbuka, jadi tidak perlu langganan
+const subscribe = () => () => {};
+const readEmail = () => sessionStorage.getItem(VERIFY_EMAIL_KEY) ?? "";
+
 export default function VerifyForm() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const email = useSyncExternalStore(subscribe, readEmail, () => "");
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -16,9 +22,7 @@ export default function VerifyForm() {
   const [cooldown, setCooldown] = useState(60);
 
   useEffect(() => {
-    const saved = sessionStorage.getItem("ewf_verify_email");
-    if (!saved) router.replace("/masuk");
-    else setEmail(saved);
+    if (!sessionStorage.getItem(VERIFY_EMAIL_KEY)) router.replace("/masuk");
   }, [router]);
 
   useEffect(() => {
@@ -35,7 +39,7 @@ export default function VerifyForm() {
 
     try {
       const res = await verifyEmail({ email, code });
-      sessionStorage.removeItem("ewf_verify_email");
+      sessionStorage.removeItem(VERIFY_EMAIL_KEY);
       const next = new URLSearchParams(window.location.search).get("next");
       if (res.user) router.replace(landingFor(res.user.role, next));
     } catch (err) {
