@@ -4,13 +4,13 @@ import "../lowongan/lowongan.css";
 import "./pelamar.css";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, FileText, Save } from "lucide-react";
+import { ArrowLeft, Eye, ExternalLink, FileText, Save } from "lucide-react";
 import Select from "@/components/ui/Select";
 import { formatDate } from "@/lib/format";
 import { ADMIN_BASE } from "@/lib/routes";
 import { DOCUMENT_OPTIONS } from "../lowongan/types";
 import { BackendError } from "@/lib/backend";
-import { fetchApplicant, getDocumentUrl, setApplicantStatus } from "./api";
+import { fetchApplicant, getDocumentUrl, revealApplicant, setApplicantStatus } from "./api";
 import { STATUS_HINT, statusChoices, type Applicant, type ApplicantStatus } from "./types";
 
 const DOC_LABEL = Object.fromEntries(DOCUMENT_OPTIONS.map((o) => [o.value, o.label]));
@@ -81,6 +81,20 @@ function Detail({ initial }: Readonly<{ initial: Applicant }>) {
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
   const [opening, setOpening] = useState<number | null>(null);
+  const [revealing, setRevealing] = useState(false);
+
+  async function reveal() {
+    setRevealing(true);
+    setError("");
+    try {
+      const full = await revealApplicant(a.id);
+      setA((prev) => ({ ...prev, email: full.email, phone: full.phone, profile: full.profile, masked: false }));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setRevealing(false);
+    }
+  }
 
   const dirty = status !== a.status || notes !== (a.notes ?? "");
   const profile = a.profile;
@@ -138,7 +152,14 @@ function Detail({ initial }: Readonly<{ initial: Applicant }>) {
       <div className="pl-detail">
         <div className="pl-col">
           <div className="lw-section" style={{ "--i": 0 } as React.CSSProperties}>
-            <h2>Data Pelamar</h2>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+              <h2>Data Pelamar</h2>
+              {a.masked && (
+                <button type="button" className="lw-btn sm ghost" onClick={reveal} disabled={revealing}>
+                  <Eye size={16} /> {revealing ? "Membuka…" : "Tampilkan data kontak"}
+                </button>
+              )}
+            </div>
             <dl className="pl-dl">
               <dt>Nama</dt>
               <dd>{a.name}</dd>
@@ -181,11 +202,11 @@ function Detail({ initial }: Readonly<{ initial: Applicant }>) {
                 {profile ? (
                   <dl className="pl-dl">
                     <dt>Tanggal lahir</dt>
-                    <dd>{profile.birth_date ? formatDate(profile.birth_date) : "–"}</dd>
+                    <dd>{a.masked ? "••••••" : profile.birth_date ? formatDate(profile.birth_date) : "–"}</dd>
                     <dt>Kota</dt>
                     <dd>{profile.city || "–"}</dd>
                     <dt>Alamat</dt>
-                    <dd>{profile.address || "–"}</dd>
+                    <dd>{a.masked ? "••••••" : profile.address || "–"}</dd>
                     <dt>Pendidikan</dt>
                     <dd>
                       {[
