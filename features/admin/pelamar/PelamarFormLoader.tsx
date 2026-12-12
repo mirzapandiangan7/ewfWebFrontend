@@ -4,7 +4,7 @@ import "../lowongan/lowongan.css";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ADMIN_BASE } from "@/lib/routes";
-import { fetchApplicant, fetchOptions } from "./api";
+import { fetchOptions, revealApplicant } from "./api";
 import PelamarForm from "./PelamarForm";
 import type { Applicant, JobOption } from "./types";
 
@@ -17,7 +17,7 @@ export default function PelamarFormLoader({ id }: Readonly<{ id?: string }>) {
   useEffect(() => {
     let cancelled = false;
 
-    Promise.all([fetchOptions(), id ? fetchApplicant(id) : Promise.resolve(undefined)])
+    Promise.all([fetchOptions(), id ? revealApplicant(id) : Promise.resolve(undefined)])
       .then(([jobs, applicant]) => !cancelled && setState({ key, jobs, applicant }))
       .catch((e: Error) => !cancelled && setState({ key, error: e.message }));
 

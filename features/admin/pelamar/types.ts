@@ -76,6 +76,7 @@ export type Applicant = {
   applied_at: string; // "2026-11-28"
   notes: string | null;
   source: "user" | "manual";
+  masked: boolean; // true = email, telepon, alamat, tanggal lahir disamarkan
   cover_letter: string | null;
   job: { id: number; title: string; type: JobType } | null;
   profile?: ApplicantProfile | null; // hanya di halaman detail

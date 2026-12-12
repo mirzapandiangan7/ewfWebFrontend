@@ -32,6 +32,11 @@ export async function fetchApplicant(id: string): Promise<Applicant> {
   return (await request<{ data: Applicant }>(`/${id}`)).data;
 }
 
+/** Buka data kontak asli (tercatat di audit log). */
+export async function revealApplicant(id: string | number): Promise<Applicant> {
+  return (await request<{ data: Applicant }>(`/${id}/reveal`, { method: "POST" })).data;
+}
+
 function toPayload(input: ApplicantInput) {
   return {
     ...input,
