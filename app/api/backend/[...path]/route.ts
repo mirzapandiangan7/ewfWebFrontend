@@ -12,7 +12,10 @@ async function forward(request: NextRequest, { params }: { params: Promise<{ pat
   const target = path.join("/");
   const unsafe = path.some((s) => s === "." || s === ".." || /[\\/%]/.test(s));
 
-  if (unsafe || BLOCKED.has(target)) {
+  // Hanya jalur yang memang dipakai aplikasi
+  const ALLOWED = /^(auth\/(me|password|logout)|me\/|admin\/(?!market\/sync)|jobs\/\d+\/apply$)/;
+
+  if (unsafe || BLOCKED.has(target) || !ALLOWED.test(target)) {
     return NextResponse.json({ message: "Tidak ditemukan." }, { status: 404 });
   }
 
