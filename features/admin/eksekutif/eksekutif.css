@@ -1,0 +1,68 @@
+/* ===== Dashboard Eksekutif (melengkapi laporan.css, pelamar.css, lowongan.css) ===== */
+.ex { display: grid; gap: var(--rp-gap); align-content: start; }
+.ex .lw-head, .ex .rp-filters, .ex .rp-stats, .ex .rp-note, .ex .rp-alert { margin-bottom: 0; }
+
+.ex-kpis { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.ex-unit { font-size: 14px; font-weight: 600; color: var(--s-muted); letter-spacing: 0; }
+.ex-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; }
+.ex-grid > .rp-panel { min-width: 0; }
+
+/* funnel */
+.ex .rp-breakdown li { display: block; }
+.ex-prev { margin-top: 6px; color: var(--s-muted); font-size: 12px; }
+
+/* kuota */
+.ex-quota { padding: 18px; }
+.ex-quota-pct { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ex-quota .rp-meter { margin-top: 14px; height: 8px; }
+.ex-quota-sub { margin: 10px 0 0; color: var(--s-muted); font-size: 13px; }
+.ex-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ex-chip {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
+  background: var(--s-canvas); box-shadow: inset 0 0 0 1px var(--s-line); font-size: 13px;
+}
+.ex-chip i { width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--q, 100, 116, 139)); flex: none; }
+.ex-chip strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ex-chip[data-q="tersedia"] { --q: 22, 163, 74; }
+.ex-chip[data-q="hampir_penuh"] { --q: 236, 112, 19; }
+.ex-chip[data-q="penuh"] { --q: 220, 38, 38; }
+.ex-chip[data-q="ditutup"] { --q: 100, 116, 139; }
+
+/* drilldown */
+.ex-legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--s-muted); font-size: 12px; }
+.ex-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ex-sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.ex-sw.main { background: var(--s-brand); opacity: 0.85; }
+.ex-sw.acc { background: rgb(22, 163, 74); }
+.ex-bar-acc { fill: rgb(22, 163, 74); opacity: 0.85; transition: opacity 0.15s var(--s-ease); }
+.ex-bar-acc[data-hover="true"] { opacity: 1; }
+.ex-chart svg[data-drill="true"] { cursor: pointer; }
+.ex-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 12px 18px; font-size: 13px; }
+.ex-crumb { display: inline-flex; align-items: center; gap: 4px; color: var(--s-muted); }
+.ex-crumb strong { color: var(--s-ink); }
+.ex-drill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; border: 0; background: none;
+  color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.ex-drill:hover { color: var(--s-brand); }
+.ex-drill:focus-visible { outline: 2px solid var(--s-brand); outline-offset: 2px; border-radius: 4px; }
+.ex-drill-panel .lw-scroll { border-top: 1px solid var(--s-line); }
+
+/* tabel */
+.ex-table { min-width: 720px; }
+.ex-table th.ex-r, .ex-table td.ex-r { text-align: right; }
+.ex-short { color: rgb(220, 38, 38); font-weight: 600; }
+
+/* kecepatan dan sumber */
+.ex-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding: 18px; }
+.ex-cols h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--s-muted); }
+.ex-dl { display: grid; gap: 10px; margin: 0; }
+.ex-dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; }
+.ex-dl dt { color: var(--s-muted); }
+.ex-dl dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ex-dl dd small { color: var(--s-muted); font-weight: 400; font-size: 12px; }
+.ex-none { margin: 0; color: var(--s-muted); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .ex-grid { grid-template-columns: minmax(0, 1fr); }
+}

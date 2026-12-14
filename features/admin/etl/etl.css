@@ -1,0 +1,16 @@
+.et .lw-stats { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.et-when { margin-top: 14px; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.et-hint { margin: 0 0 20px; font-size: 13px; color: var(--s-muted); }
+.et-notice {
+  margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; font-size: 13px;
+  background: rgba(22, 163, 74, 0.1);
+}
+.et-notice[data-error="true"] { background: rgba(220, 38, 38, 0.1); }
+.et-table { min-width: 1040px; }
+.et-num { text-align: right; font-variant-numeric: tabular-nums; }
+.et-msg {
+  max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--s-muted); font-size: 13px;
+}
+.et-trigger[data-t="jadwal"] { --a: 29, 78, 216; }
+.et-trigger[data-t="manual"] { --a: 194, 87, 10; }
