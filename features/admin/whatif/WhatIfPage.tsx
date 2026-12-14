@@ -147,7 +147,11 @@ function Simulator({ kpi }: Readonly<{ kpi: KpiResponse }>) {
           <div className="rp-panel-head">
             <div>
               <h2>Funnel simulasi</h2>
-              <p>Batang biru = simulasi, batang abu-abu = baseline</p>
+              <p>Dibandingkan dengan kondisi nyata periode ini</p>
+            </div>
+            <div className="ex-legend">
+              <span><i className="ex-sw main" /> Simulasi</span>
+              <span><i className="ex-sw old" /> Baseline</span>
             </div>
           </div>
           <ul className="wi-funnel">
