@@ -573,30 +573,60 @@
   animation-delay: calc(var(--i, 0) * 40ms);
 }
 
-/* Layar pendek (laptop zoom 125-150%): rapatkan sidebar bertahap
-   supaya tombol paling bawah tidak keluar dari kartu/layar. */
-@media (max-height: 700px) {
+/* Layar pendek (laptop zoom 125-150%): rapatkan sidebar bertahap supaya
+   tombol paling bawah (Keluar) tidak keluar dari kartu/layar.
+   Tinggi yang dibutuhkan untuk 9 menu + 4 tombol bawah:
+   bawaan ~844px, tingkat 1 ~744px, tingkat 2 ~676px, tingkat 3 ~599px, tingkat 4 ~524px. */
+@media (max-height: 860px) {
   .app-shell {
-    --s-item-h: 42px;
+    --s-item-h: 44px;
     --s-item-gap: 4px;
-    --s-brand-h: 60px;
-    --s-nav-gap: 14px;
+    --s-brand-h: 64px;
+    --s-nav-gap: 16px;
+    --s-foot-pt: 10px;
+    --s-foot-pb: 10px;
+  }
+}
+
+@media (max-height: 760px) {
+  .app-shell {
+    --s-item-h: 40px;
+    --s-item-gap: 4px;
+    --s-brand-h: 56px;
+    --s-nav-gap: 12px;
     --s-foot-pt: 8px;
     --s-foot-pb: 8px;
     --s-ico: 32px;
   }
 }
 
-@media (max-height: 600px) {
+@media (max-height: 680px) {
   .app-shell {
     --s-item-h: 36px;
     --s-item-gap: 3px;
-    --s-brand-h: 52px;
+    --s-brand-h: 50px;
     --s-nav-gap: 8px;
+    --s-foot-pt: 6px;
+    --s-foot-pb: 6px;
     --s-ico: 28px;
   }
   .shell-item {
     font-size: 13px;
+  }
+}
+
+@media (max-height: 600px) {
+  .app-shell {
+    --s-item-h: 32px;
+    --s-item-gap: 2px;
+    --s-brand-h: 44px;
+    --s-nav-gap: 6px;
+    --s-foot-pt: 4px;
+    --s-foot-pb: 4px;
+    --s-ico: 26px;
+  }
+  .shell-item {
+    font-size: 12.5px;
   }
 }
 
