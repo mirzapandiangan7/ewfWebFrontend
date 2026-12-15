@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -37,11 +38,14 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-        {/* Ganti dengan <Image> logo asli nanti */}
         <Link href="/" className="flex items-center gap-2 text-white">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand font-display font-extrabold">
-            E
-          </span>
+          <Image
+            src="/images/logoewf.webp"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 object-contain"
+          />
           <span className="leading-tight">
             <span className="block font-display text-sm font-extrabold tracking-wide">
               EQUITYWORLD

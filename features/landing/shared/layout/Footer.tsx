@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MessageCircle, Phone, ShieldAlert } from "lucide-react";
 import BackToTop from "@/components/ui/BackToTop";
@@ -42,9 +43,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="reveal-item" style={delay(0)}>
             <Link href="/" className="inline-flex items-center gap-2 text-white">
-              <span className="grid h-10 w-10 place-items-center rounded-lg bg-brand font-display font-extrabold">
-                E
-              </span>
+              <Image
+                src="/images/logoewf.webp"
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 object-contain"
+              />
               <span className="leading-tight">
                 <span className="block font-display text-base font-extrabold tracking-wide">
                   EQUITYWORLD
