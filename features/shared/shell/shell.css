@@ -10,13 +10,22 @@
   --s-panel: 256px; /* lebar kartu sidebar (mode lebar) */
   --s-rail: 76px; /* lebar kartu sidebar (mode pendek) */
   --s-radius: 28px;
-  --s-item-h: 48px;
-  --s-item-gap: 6px;
-  --s-brand-h: 72px; /* tinggi area logo */
-  --s-nav-gap: 24px; /* jarak logo ke menu pertama */
-  --s-foot-pt: 14px;
-  --s-foot-pb: 16px;
-  --s-ico: 36px;
+  /* Ukuran menyesuaikan tinggi layar dan jumlah menu (--s-n dari AppShell.tsx),
+     jadi semua menu selalu muat. Di layar tinggi hasilnya sama dengan ukuran semula. */
+  --s-item-gap: clamp(2px, 0.6dvh, 6px);
+  --s-brand-h: clamp(48px, 9dvh, 72px); /* tinggi area logo */
+  --s-nav-gap: clamp(6px, 3dvh, 24px); /* jarak logo ke menu pertama */
+  --s-foot-pt: clamp(4px, 1.6dvh, 14px);
+  --s-foot-pb: clamp(4px, 1.8dvh, 16px);
+  --s-item-h: clamp(
+    32px,
+    calc(
+      (100dvh - var(--s-gap) * 2 - var(--s-brand-h) - var(--s-nav-gap) - var(--s-foot-pt) - var(--s-foot-pb) - 2px)
+        / var(--s-n, 13) - var(--s-item-gap)
+    ),
+    48px
+  );
+  --s-ico: min(36px, calc(var(--s-item-h) - 8px));
   --s-pitch: calc(var(--s-item-h) + var(--s-item-gap));
   --s-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --s-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
@@ -212,7 +221,7 @@
   background: transparent;
   color: var(--s-side-ink);
   font: inherit;
-  font-size: 14px;
+  font-size: clamp(12.5px, calc(var(--s-item-h) * 0.32), 14px);
   font-weight: 600;
   text-align: left;
   text-decoration: none;
@@ -579,70 +588,17 @@
   animation-delay: calc(var(--i, 0) * 40ms);
 }
 
-/* Layar pendek (laptop zoom 125-150%): rapatkan sidebar bertahap supaya
-   tombol paling bawah (Keluar) tidak keluar dari kartu/layar.
-   Tinggi yang dibutuhkan untuk 9 menu + 4 tombol bawah:
-   bawaan ~844px, tingkat 1 ~744px, tingkat 2 ~676px, tingkat 3 ~599px, tingkat 4 ~524px. */
-@media (max-height: 860px) {
-  .app-shell {
-    --s-item-h: 44px;
-    --s-item-gap: 4px;
-    --s-brand-h: 64px;
-    --s-nav-gap: 16px;
-    --s-foot-pt: 10px;
-    --s-foot-pb: 10px;
-  }
-}
-
-@media (max-height: 760px) {
-  .app-shell {
-    --s-item-h: 40px;
-    --s-item-gap: 4px;
-    --s-brand-h: 56px;
-    --s-nav-gap: 12px;
-    --s-foot-pt: 8px;
-    --s-foot-pb: 8px;
-    --s-ico: 32px;
-  }
-}
-
-@media (max-height: 680px) {
-  .app-shell {
-    --s-item-h: 36px;
-    --s-item-gap: 3px;
-    --s-brand-h: 50px;
-    --s-nav-gap: 8px;
-    --s-foot-pt: 6px;
-    --s-foot-pb: 6px;
-    --s-ico: 28px;
-  }
-  .shell-item {
-    font-size: 13px;
-  }
-}
-
-@media (max-height: 600px) {
-  .app-shell {
-    --s-item-h: 32px;
-    --s-item-gap: 2px;
-    --s-brand-h: 44px;
-    --s-nav-gap: 6px;
-    --s-foot-pt: 4px;
-    --s-foot-pb: 4px;
-    --s-ico: 26px;
-  }
-  .shell-item {
-    font-size: 12.5px;
-  }
-}
-
 /* Drawer di HP landscape: daftar menu bisa digulir bila masih kurang tinggi */
 @media (max-width: 1023px) {
   .shell-nav {
     flex: 0 1 auto;
     min-height: 0;
+    overflow-x: hidden; /* tooltip melebar keluar kartu dan memunculkan scrollbar horizontal */
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+  .shell-tip {
+    display: none; /* tooltip hanya berguna di desktop mode ciut */
   }
 }
 
@@ -708,4 +664,29 @@ html:has(.app-shell[data-theme="dark"]) {
 }
 .app-shell[data-theme="dark"] :is(.text-amber-700, .text-amber-800) {
   color: #fbbf24;
+}
+
+.shell-close {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .shell-close {
+    position: absolute;
+    top: calc(var(--s-gap) + 16px);
+    right: calc(var(--s-gap) + 14px);
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--s-side-hover);
+    color: var(--s-side-ink-hi);
+    cursor: pointer;
+  }
+  .shell-close:focus-visible {
+    outline: 2px solid var(--s-brand);
+    outline-offset: 2px;
+  }
 }

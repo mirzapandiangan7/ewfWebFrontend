@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronLeft, CircleHelp, Loader2, LogOut, Moon, Settings, Sun } from "lucide-react";
+import { ChevronLeft, CircleHelp, Loader2, LogOut, Moon, Settings, Sun, X } from "lucide-react";
 import { logout } from "@/features/auth/api";
 import { isActive, type ShellNavItem } from "./nav";
 
@@ -96,6 +96,10 @@ export default function AppSidebar({
         aria-expanded={!collapsed}
       >
         <ChevronLeft size={15} />
+      </button>
+
+      <button type="button" className="shell-close" onClick={onNavigate} aria-label="Tutup menu">
+        <X size={18} />
       </button>
 
       <Link href={homeHref} className="shell-brand" style={order(0)} onClick={onNavigate}>

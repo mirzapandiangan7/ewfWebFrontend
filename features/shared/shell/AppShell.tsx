@@ -1,7 +1,7 @@
 "use client";
 
 import "./shell.css";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Menu } from "lucide-react";
 import AppSidebar, { type SidebarAccount, type SidebarHelp } from "./AppSidebar";
 import { usePersisted } from "./usePersisted";
@@ -57,12 +57,22 @@ export default function AppShell({
       if (e.key === "Escape") setMobileOpen(false);
     };
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [mobileOpen]);
 
   return (
-    <div className="app-shell" data-theme={theme}>
+    <div
+      className="app-shell"
+      data-theme={theme}
+      style={{ "--s-n": nav.length + (themeToggle ? 4 : 3) } as CSSProperties}
+    >
       <div
         className="shell-overlay"
         data-open={mobileOpen}
