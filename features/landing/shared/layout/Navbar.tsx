@@ -73,7 +73,6 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-5 xl:flex">
-          <span className="text-[13px] font-medium text-white/60">ID / EN</span>
           <Link
             href="/masuk"
             className="text-[13px] font-semibold text-white/80 hover:text-white"

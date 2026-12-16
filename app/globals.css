@@ -13,6 +13,19 @@
   --color-muted: #64748b;     /* Slate Grey: body & microcopy */
 }
 
+/* Lebar kolom konten (dipakai oleh semua kelas max-w-7xl).
+   Di layar ≥1024px, kolom tidak pernah lebih dari 86% lebar layar, jadi laptop
+   1280px tetap punya margin kiri-kanan seperti laptop 1536px.
+   Di layar ≥1536px nilainya tetap 80rem (1280px), sama seperti sekarang. */
+:root {
+  --container-7xl: 80rem;
+}
+@media (min-width: 1024px) {
+  :root {
+    --container-7xl: min(80rem, 86vw);
+  }
+}
+
 /* Font family: Plus Jakarta Sans (display) + Inter (body) */
 @theme inline {
   --font-sans: var(--font-sans);

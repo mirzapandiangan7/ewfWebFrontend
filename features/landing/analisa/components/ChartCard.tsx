@@ -48,6 +48,7 @@ export default function ChartCard({ short, symbol, active }: Props) {
           <div className="-mx-1 max-w-full overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <SlidingTabs
               variant="soft"
+              mobileCols={3}
               ariaLabel="Interval grafik"
               value={interval}
               onChange={setIntervalValue}

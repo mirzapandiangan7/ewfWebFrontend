@@ -64,7 +64,7 @@ export default function AnalisaTabs() {
               value: id,
               label: (
                 <>
-                  <Icon size={15} /> {label}
+                  <Icon size={15} className="hidden min-[400px]:block" /> {label}
                 </>
               ),
             }))}

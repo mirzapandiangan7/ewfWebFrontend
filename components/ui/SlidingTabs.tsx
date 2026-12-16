@@ -26,12 +26,14 @@ type Props<T extends string> = {
   variant?: "pill" | "segment" | "soft" | "track" | "field";
   /** true = di HP selebar penuh dan tiap pilihan sama lebar; di layar ≥ sm kembali ke ukuran isi */
   fill?: boolean;
+  /** HP: susun pilihan dalam grid N kolom (turun ke baris berikutnya) alih-alih satu baris yang terpotong */
+  mobileCols?: 2 | 3;
 };
 
 const STYLES = {
   pill: {
     root: "rounded-full bg-white p-1.5 shadow-lg",
-    item: "gap-2 rounded-full px-4 py-2.5 text-[13px] sm:px-5",
+    item: "gap-1.5 rounded-full px-1.5 py-2.5 text-xs min-[400px]:gap-2 min-[400px]:px-4 min-[400px]:text-[13px] sm:px-5",
     indicator: "rounded-full bg-brand shadow-sm",
     active: "text-white",
     activeFallback: "bg-brand",
@@ -71,6 +73,11 @@ const STYLES = {
   },
 } as const;
 
+const MOBILE_GRID = {
+  2: "grid w-full grid-cols-2 gap-1 sm:inline-flex sm:w-auto sm:gap-0",
+  3: "grid w-full grid-cols-3 gap-1 sm:inline-flex sm:w-auto sm:gap-0",
+} as const;
+
 export default function SlidingTabs<T extends string>({
   options,
   value,
@@ -78,6 +85,7 @@ export default function SlidingTabs<T extends string>({
   ariaLabel,
   variant = "segment",
   fill = false,
+  mobileCols,
 }: Props<T>) {
   const styles = STYLES[variant];
   const isTabs = variant === "pill";
@@ -139,7 +147,7 @@ export default function SlidingTabs<T extends string>({
       ref={rootRef}
       role={isTabs ? "tablist" : "group"}
       aria-label={ariaLabel}
-      className={`relative ${fill ? "flex w-full sm:inline-flex sm:w-auto" : "inline-flex"} ${styles.root}`}
+      className={`relative ${mobileCols ? MOBILE_GRID[mobileCols] : fill ? "flex w-full sm:inline-flex sm:w-auto" : "inline-flex"} ${styles.root}`}
     >
       <span
         ref={indicatorRef}

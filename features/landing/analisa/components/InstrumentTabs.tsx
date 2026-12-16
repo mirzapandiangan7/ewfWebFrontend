@@ -25,6 +25,7 @@ export default function InstrumentTabs({ instruments, value, onChange }: Props) 
         ) : (
           <SlidingTabs
             variant="track"
+            mobileCols={2}
             ariaLabel="Pilih produk"
             value={value}
             onChange={onChange}

@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, Lock, Network } from "lucide-react";
 import StrokeText from "@/components/ui/StrokeText";
 import GlassChip from "@/components/ui/GlassChip";
 import SpecularLink from "@/components/ui/SpecularLink";
-import { HERO_FRAME, HERO_INNER } from "@/features/landing/shared/hero";
+import { HERO_BODY, HERO_FRAME_SPLIT, HERO_MEDIA, HERO_NAV_SHADE } from "@/features/landing/shared/hero";
 import { delay } from "@/lib/reveal";
 
 const HERO_TEXT_SIZE = "clamp(1.5rem, 4.2vw, 3.25rem)";
@@ -11,27 +11,32 @@ const HERO_TEXT_SIZE = "clamp(1.5rem, 4.2vw, 3.25rem)";
 export default function Hero() {
   return (
     <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-      <div className={HERO_FRAME}>
-        <Image
-          src="/images/tentang-hero.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="hero-zoom object-cover"
-        />
-        <div className="absolute inset-0 bg-navy/70 lg:bg-transparent lg:bg-linear-to-r lg:from-navy/90 lg:via-navy/60 lg:to-navy/20" />
-        <div className="absolute inset-0 bg-linear-to-t from-navy/70 via-transparent to-navy/40" />
+      <div className={HERO_FRAME_SPLIT}>
+        <div className={HERO_MEDIA}>
+          <Image
+            src="/images/tentang-hero.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="hero-zoom object-cover"
+          />
+          {/* HP: gambar menyatu ke navy di bawah. Desktop: gradien ke kanan seperti semula. */}
+          <div className="absolute inset-0 bg-linear-to-b from-navy/50 via-transparent to-navy lg:bg-linear-to-r lg:from-navy/90 lg:via-navy/60 lg:to-navy/20" />
+          <div className="absolute inset-0 hidden bg-linear-to-t from-navy/70 via-transparent to-navy/40 lg:block" />
 
-        <p
-          aria-hidden="true"
-          className="hero-rise pointer-events-none absolute inset-x-0 -bottom-[0.2em] select-none text-center font-display text-[clamp(2.5rem,11vw,4rem)] font-extrabold leading-none text-white/[0.07] md:text-[clamp(4rem,17vw,12rem)]"
-          style={delay(300)}
-        >
-          EQUITYWORLD
-        </p>
+          <span
+            aria-hidden="true"
+            className="hero-rise pointer-events-none absolute inset-x-0 bottom-2 select-none text-center font-display text-[clamp(2.25rem,11vw,4rem)] font-extrabold leading-none text-white/25 lg:-bottom-[0.2em] lg:text-[clamp(4rem,17vw,12rem)] lg:text-white/[0.07]"
+            style={delay(300)}
+          >
+            EQUITYWORLD
+          </span>
+        </div>
 
-        <div className={HERO_INNER}>
+        <div className={HERO_NAV_SHADE} />
+
+        <div className={HERO_BODY}>
           <h1 aria-label="Mengenal Lebih Dekat Trust by Equityworld">
             <StrokeText
               text="MENGENAL LEBIH DEKAT"
@@ -57,7 +62,6 @@ export default function Hero() {
           </p>
 
           <div className="mt-5 flex flex-col gap-2">
-            {/* Baris Atas: 2 Pill */}
             <ul className="flex flex-wrap gap-2">
               <li className="hero-rise" style={delay(650)}>
                 <GlassChip>
@@ -71,7 +75,6 @@ export default function Hero() {
               </li>
             </ul>
 
-            {/* Baris Bawah: 3 Pill */}
             <ul className="flex flex-wrap gap-2">
               <li className="hero-rise" style={delay(810)}>
                 <GlassChip>20+ Tahun Pengalaman Pialang</GlassChip>
