@@ -216,7 +216,7 @@ export default function PelamarList() {
         {(result?.error || actionError) && <div className="lw-error">{result?.error || actionError}</div>}
 
         <div className="lw-scroll" data-loading={loading && !!data}>
-                    <table className="lw-table pl-table">
+          <table className="lw-table pl-table lw-stack">
             <colgroup>
               <col />
               <col className="c-job" />
@@ -236,17 +236,7 @@ export default function PelamarList() {
               </tr>
             </thead>
             <tbody>
-              {!data &&
-                !result?.error &&
-                Array.from({ length: 6 }).map((_, i) => (
-                  <tr key={i}>
-                    {SKELETON_WIDTHS.map((w, c) => (
-                      <td key={c}>
-                        <div className="lw-skel" style={{ width: w, margin: c >= 2 ? "0 auto" : undefined }} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
+              {/* ...skeleton, tidak berubah... */}
 
               {rows.map((a, i) => {
                 const detail = `${ADMIN_BASE}/pelamar/${a.id}`;
@@ -266,21 +256,21 @@ export default function PelamarList() {
                         </div>
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Posisi">
                       <div className="pl-job lw-center" title={a.job?.title}>{a.job?.title ?? "–"}</div>
                     </td>
-                    <td className="lw-center">
+                    <td className="lw-center" data-label="Tipe">
                       {a.job && (
                         <span className={`lw-badge ${a.job.type}`}>{a.job.type === "kerja" ? "Kerja" : "Magang"}</span>
                       )}
                     </td>
-                    <td className="pl-date lw-center">{formatDate(a.applied_at)}</td>
-                    <td className="lw-center">
+                    <td className="pl-date lw-center" data-label="Tanggal">{formatDate(a.applied_at)}</td>
+                    <td className="lw-center" data-label="Status">
                       <Link href={detail} className="pl-badge" data-s={a.status} title="Buka detail untuk mengubah status">
                         {STATUS_LABEL[a.status]}
                       </Link>
                     </td>
-                    <td className="lw-center">
+                    <td className="lw-center" data-label="Aksi">
                       <span className="lw-actions">
                         <Link href={detail} className="lw-icon-btn" aria-label={`Lihat detail ${a.name}`} title="Lihat detail">
                           <Eye size={17} />

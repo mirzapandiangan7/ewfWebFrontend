@@ -39,8 +39,7 @@
 .lw-btn.danger { background: #dc2626; box-shadow: 0 10px 20px -8px rgba(220, 38, 38, 0.6); }
 
 /* ===== Kartu statistik ===== */
-.lw-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
-@media (max-width: 960px) { .lw-stats { grid-template-columns: 1fr; } }
+.lw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 24px; }
 
 .lw-card {
   position: relative;
@@ -118,7 +117,15 @@
 .lw-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--s-muted); }
 .lw-search .lw-input { width: 100%; padding-left: 40px; }
 
-.lw-scroll { overflow-x: auto; transition: opacity 0.2s var(--s-ease); }
+.lw-scroll {
+  overflow-x: auto;
+  transition: opacity 0.2s var(--s-ease);
+  background:
+    linear-gradient(to right, var(--s-surface) 30%, transparent) left / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--s-surface) 30%, transparent) right / 24px 100% no-repeat local,
+    linear-gradient(to right, rgba(15, 23, 42, 0.16), transparent) left / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(15, 23, 42, 0.16), transparent) right / 12px 100% no-repeat scroll;
+}
 .lw-scroll[data-loading="true"] { opacity: 0.55; }
 .lw-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
 .lw-table th {
@@ -243,3 +250,47 @@
 .lw-checks .lw-check input { width: 16px; height: 16px; accent-color: var(--s-brand); }
 .lw-checks .lw-check[data-locked="true"] { cursor: default; }
 .lw-checks .lw-check small { color: var(--s-muted); font-weight: 500; }
+
+/* ===== Tabel jadi kartu di HP (pakai kelas lw-stack + data-label pada td) ===== */
+@media (max-width: 767px) {
+  .lw-table.lw-stack,
+  .lw-table.lw-stack tbody { display: block; min-width: 0; }
+  .lw-table.lw-stack thead,
+  .lw-table.lw-stack colgroup { display: none; }
+  .lw-table.lw-stack tbody tr td[data-label="Keterangan"] {
+    display: block;
+    text-align: left;
+  }
+
+  .lw-table.lw-stack tbody tr {
+    display: block;
+    padding: 14px 16px;
+    border-top: 1px solid var(--s-line);
+  }
+  .lw-table.lw-stack tbody tr td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    border-top: 0;
+    text-align: right;
+  }
+  .lw-table.lw-stack tbody tr td::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--s-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  /* kolom pertama (nama/posisi) tampil penuh di atas kartu, tanpa label */
+  .lw-table.lw-stack tbody tr td:first-child {
+    display: block;
+    padding-bottom: 10px;
+    text-align: left;
+  }
+  .lw-table.lw-stack tbody tr td:first-child::before { content: none; }
+}

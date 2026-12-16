@@ -201,7 +201,7 @@ export default function JobBoard() {
                 setPage(1);
               }}
               aria-label="Hapus pencarian"
-              className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-muted transition hover:bg-softgrey hover:text-ink"
+              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-muted transition hover:bg-softgrey hover:text-ink"
             >
               <X size={14} />
             </button>

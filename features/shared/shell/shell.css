@@ -368,9 +368,15 @@
   transition: background-color 0.35s var(--s-ease);
 }
 .shell-content {
+  max-width: 1600px;
+  margin-inline: auto;
   padding: 28px clamp(16px, 3vw, 40px) 48px;
 }
-
+@media (max-width: 640px) {
+  .shell-content {
+    padding: 20px 16px 40px;
+  }
+}
 .shell-topbar,
 .shell-overlay {
   display: none;

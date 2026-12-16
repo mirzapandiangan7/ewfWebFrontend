@@ -23,6 +23,6 @@
 .wi-x:hover { background: var(--s-canvas); color: var(--s-ink); }
 .wi-x:focus-visible { outline: 2px solid var(--s-brand); outline-offset: 2px; }
 
-@media (max-width: 900px) {
+@media (max-width: 1279px) {
   .wi-grid { grid-template-columns: minmax(0, 1fr); }
 }

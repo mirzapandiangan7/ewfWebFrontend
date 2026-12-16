@@ -80,7 +80,7 @@ export default function HistoryPagination({
   };
 
   const arrow =
-    "grid h-8 w-8 place-items-center rounded-full transition-colors";
+    "grid h-9 w-9 place-items-center rounded-full transition-colors";
 
   return (
     <nav

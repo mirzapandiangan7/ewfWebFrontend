@@ -12,4 +12,4 @@
 .bd-todo { margin: 0; padding: 0; list-style: none; }
 .bd-todo a { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--s-line); color: inherit; font-size: 14px; text-decoration: none; }
 .bd-todo a:hover { color: var(--s-brand); }
-@media (max-width: 900px) { .bd-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1279px) { .bd-grid { grid-template-columns: 1fr; } }

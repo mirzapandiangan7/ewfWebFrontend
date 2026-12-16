@@ -1,7 +1,5 @@
 /* ===== Pelamar (melengkapi lowongan.css) ===== */
-.pl-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
-@media (max-width: 1400px) { .pl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .pl-stats { grid-template-columns: 1fr; } }
+.pl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 24px; }
 
 /* mini bar 7 hari */
 .pl-spark { display: flex; align-items: flex-end; gap: 6px; height: 46px; margin-top: 16px; }
@@ -69,7 +67,7 @@
 
 /* halaman detail */
 .pl-detail { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
-@media (max-width: 1100px) { .pl-detail { grid-template-columns: 1fr; } }
+@media (max-width: 1279px) { .pl-detail { grid-template-columns: 1fr; } }
 .pl-col { display: grid; gap: 24px; min-width: 0; }
 .pl-dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px 16px; margin: 0; font-size: 14px; }
 @media (max-width: 520px) { .pl-dl { grid-template-columns: 1fr; gap: 4px; } .pl-dl dd { margin-bottom: 10px; } }

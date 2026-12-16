@@ -81,9 +81,10 @@ main {
 
 /* 1rem = 16px untuk lebar ≥ ~1520px (patokan desain), lalu mengecil
    proporsional di layar yang lebih sempit, minimum 13px. */
+/* Skala tipis 15–16px saja, supaya rem dan px tidak terlalu jomplang antar laptop */
 @media (min-width: 1024px) {
   html {
-    font-size: clamp(13px, 1.05vw, 16px);
+    font-size: clamp(15px, 0.5vw + 9px, 16px);
   }
 }
 
@@ -323,5 +324,14 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .ui-pop {
     animation: none;
+  }
+}
+
+/* Safari iOS memperbesar halaman bila font input < 16px */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }

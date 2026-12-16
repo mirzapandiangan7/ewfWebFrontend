@@ -94,7 +94,7 @@ export default function BerandaAdmin() {
           <Link href={`${ADMIN_BASE}/audit-log`} className="bd-link">Lihat Audit Log</Link>
         </div>
         <div className="lw-scroll">
-          <table className="lw-table">
+          <table className="lw-table lw-stack">
             <thead><tr>{["Pengguna", "Aktivitas", "Keterangan", "Waktu", "Status"].map((h) => <th key={h}>{h}</th>)}</tr></thead>
             <tbody>
               {!activity && !errors.includes("aktivitas") && [0, 1, 2].map((row) => (
@@ -103,10 +103,10 @@ export default function BerandaAdmin() {
               {activity?.data.map((log) => (
                 <tr key={log.id}>
                   <td><div className="lw-title">{log.actor_name ?? log.actor_email ?? "–"}</div><div className="lw-loc">{log.role}</div></td>
-                  <td><span className="au-badge" data-a={log.action}>{log.action}</span></td>
-                  <td>{log.description}</td>
-                  <td>{formatTime(log.created_at)}</td>
-                  <td><span className="pl-badge" data-s={log.status === "success" ? "diterima" : "ditolak"}>{log.status === "success" ? "Berhasil" : "Gagal"}</span></td>
+                  <td data-label="Aktivitas"><span className="au-badge" data-a={log.action}>{log.action}</span></td>
+                  <td data-label="Keterangan">{log.description}</td>
+                  <td data-label="Waktu">{formatTime(log.created_at)}</td>
+                  <td data-label="Status"><span className="pl-badge" data-s={log.status === "success" ? "diterima" : "ditolak"}>{log.status === "success" ? "Berhasil" : "Gagal"}</span></td>
                 </tr>
               ))}
             </tbody>

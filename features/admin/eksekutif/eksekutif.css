@@ -63,6 +63,6 @@
 .ex-dl dd small { color: var(--s-muted); font-weight: 400; font-size: 12px; }
 .ex-none { margin: 0; color: var(--s-muted); font-size: 13px; }
 
-@media (max-width: 900px) {
+@media (max-width: 1279px) {
   .ex-grid { grid-template-columns: minmax(0, 1fr); }
 }

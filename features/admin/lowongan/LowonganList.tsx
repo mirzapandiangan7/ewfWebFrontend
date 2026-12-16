@@ -158,7 +158,7 @@ export default function LowonganList() {
         )}
 
         <div className="lw-scroll" data-loading={loading && !!data && !filtering} aria-busy={showSkeleton || loading}>
-          <table className="lw-table">
+          <table className="lw-table lw-stack">
             <thead>
               <tr>
                 <th>Posisi</th>
@@ -185,9 +185,9 @@ export default function LowonganList() {
                     <div className="lw-title">{job.title}</div>
                     {job.location && <div className="lw-loc">{job.location}</div>}
                   </td>
-                  <td><span className={`lw-badge ${job.type}`}>{job.type === "kerja" ? "Kerja" : "Magang"}</span></td>
-                  <td>{job.applicants_count ?? 0} / {job.quota} pelamar</td>
-                  <td>
+                  <td data-label="Tipe"><span className={`lw-badge ${job.type}`}>{job.type === "kerja" ? "Kerja" : "Magang"}</span></td>
+                  <td data-label="Kuota">{job.applicants_count ?? 0} / {job.quota} pelamar</td>
+                  <td data-label="Deadline">
                     <div>{formatDate(job.deadline)}</div>
                     {job.days_left < 0 ? (
                       <div className="lw-late">Berakhir</div>
@@ -197,7 +197,7 @@ export default function LowonganList() {
                       <div className="lw-mute">{job.days_left} hari lagi</div>
                     )}
                   </td>
-                  <td>
+                  <td data-label="Status">
                     <button
                       type="button"
                       role="switch"
@@ -209,7 +209,7 @@ export default function LowonganList() {
                       {job.is_active ? "Aktif" : "Nonaktif"}
                     </button>
                   </td>
-                  <td className="lw-right">
+                  <td className="lw-right" data-label="Aksi">
                     <span className="lw-actions">
                       <Link href={`/dashboard/lowongan/${job.id}/edit`} className="lw-icon-btn" aria-label={`Edit ${job.title}`}>
                         <Pencil size={17} />

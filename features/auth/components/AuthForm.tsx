@@ -121,7 +121,7 @@ export default function AuthForm({ mode, active, onSwitch, className = "" }: Pro
       data-active={active}
       aria-hidden={!active}
       inert={!active}
-      className={`auth-form flex flex-col justify-center px-6 pb-8 pt-4 data-[active=false]:pointer-events-none md:overflow-y-auto md:px-10 md:py-8 lg:px-14 ${className}`}
+      className={`auth-form flex flex-col justify-center px-6 pb-8 pt-4 data-[active=false]:pointer-events-none lg:overflow-y-auto lg:py-8 lg:px-14 ${className}`}
     >
       <form onSubmit={submit} noValidate className="mx-auto w-full max-w-sm">
         <div className="auth-field" style={idx(0)}>
@@ -229,7 +229,7 @@ export default function AuthForm({ mode, active, onSwitch, className = "" }: Pro
         </div>
 
         {/* HP: tombol pindah mode. Di desktop tombolnya ada di panel oranye. */}
-        <p className="auth-field mt-6 text-center text-sm text-muted md:hidden" style={idx(7)}>
+        <p className="auth-field mt-6 text-center text-sm text-muted lg:hidden" style={idx(7)}>
           {copy.switchLead}{" "}
           <button
             type="button"

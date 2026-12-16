@@ -7,7 +7,7 @@ import { AUTH_COPY, type AuthMode } from "../copy";
 import AuthForm from "./AuthForm";
 
 const MODES: AuthMode[] = ["signup", "signin"];
-const SLIDE = "md:duration-[800ms] md:ease-[cubic-bezier(0.65,0,0.35,1)]";
+const SLIDE = "lg:duration-[800ms] lg:ease-[cubic-bezier(0.65,0,0.35,1)]";
 
 export default function AuthCard({ initial }: { initial: AuthMode }) {
   const [mode, setMode] = useState<AuthMode>(initial);
@@ -23,19 +23,19 @@ export default function AuthCard({ initial }: { initial: AuthMode }) {
   return (
     <section
       data-mode={mode}
-      className="group relative w-full max-w-4xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-ink/15 md:h-[38rem]"
+      className="group relative w-full max-w-4xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-ink/15 lg:h-[38rem]"
     >
       {/* Panel oranye: banner di atas (HP), separuh kartu yang bergeser (desktop) */}
       <aside
-        className={`relative z-10 p-3 md:absolute md:inset-y-0 md:left-0 md:w-1/2 md:p-5 md:transition-transform md:motion-reduce:transition-none md:group-data-[mode=signin]:translate-x-full ${SLIDE}`}
+        className={`relative z-10 p-3 lg:absolute lg:inset-y-0 lg:left-0 lg:w-1/2 lg:p-5 lg:transition-transform lg:motion-reduce:transition-none lg:group-data-[mode=signin]:translate-x-full ${SLIDE}`}
       >
-        <div className="relative h-32 overflow-hidden rounded-3xl md:h-full">
+        <div className="relative h-32 overflow-hidden rounded-3xl lg:h-full">
           <div className="auth-cover-a absolute inset-0 transition-opacity duration-700 group-data-[mode=signin]:opacity-0" />
           <div className="auth-cover-b absolute inset-0 opacity-0 transition-opacity duration-700 group-data-[mode=signin]:opacity-100" />
 
           {/* Logo meluncur ke sudut seberang mengikuti panel. Kotaknya berukuran tetap (4rem di desktop), jadi perhitungan left di bawah tetap benar apa pun rasio gambar logonya. */}
           <div
-            className={`absolute left-4 top-4 h-14 w-14 md:left-6 md:top-6 md:h-16 md:w-16 md:transition-[left] md:motion-reduce:transition-none md:group-data-[mode=signin]:left-[calc(100%-5.5rem)] ${SLIDE}`}
+            className={`absolute left-4 top-4 h-14 w-14 lg:left-6 lg:top-6 lg:h-16 lg:w-16 lg:transition-[left] lg:motion-reduce:transition-none lg:group-data-[mode=signin]:left-[calc(100%-5.5rem)] ${SLIDE}`}
           >
             <Image
               src="/images/logoewf.webp"
@@ -47,12 +47,12 @@ export default function AuthCard({ initial }: { initial: AuthMode }) {
             />
           </div>
 
-          <p className="absolute bottom-4 left-4 font-display text-lg font-extrabold text-white md:hidden">
+          <p className="absolute bottom-4 left-4 font-display text-lg font-extrabold text-white lg:hidden">
             Equityworld Futures
           </p>
 
           {/* Desktop: teks dan tombol pindah mode */}
-          <div className="absolute inset-x-6 bottom-6 hidden md:grid">
+          <div className="absolute inset-x-6 bottom-6 hidden lg:grid">
             {MODES.map((m) => {
               const copy = AUTH_COPY[m];
               const isActive = mode === m;
@@ -100,15 +100,15 @@ export default function AuthCard({ initial }: { initial: AuthMode }) {
       </aside>
 
       {/* Dua form selalu ada; yang tidak aktif diberi inert. Daftar di kanan, Masuk di kiri. */}
-      <div className="grid md:block">
+      <div className="grid lg:block">
         {MODES.map((m) => (
           <AuthForm
             key={m}
             mode={m}
             active={mode === m}
             onSwitch={toggle}
-            className={`col-start-1 row-start-1 md:absolute md:inset-y-0 md:w-1/2 ${
-              m === "signup" ? "md:left-1/2" : "md:left-0"
+            className={`col-start-1 row-start-1 lg:absolute lg:inset-y-0 lg:w-1/2 ${
+              m === "signup" ? "lg:left-1/2" : "lg:left-0"
             }`}
           />
         ))}
